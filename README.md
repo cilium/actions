@@ -33,6 +33,19 @@ steps:
       status: pending
 ```
 
+The status context defaults to the name of the workflow. Set `context` to use
+another name, for example in a reusable workflow, where the workflow name is
+the caller's:
+
+```yaml
+steps:
+  - uses: cilium/actions/set-commit-status@<commit-sha> # main
+    with:
+      sha: ${{ github.sha }}
+      status: pending
+      context: Integration Test
+```
+
 ### Remove slow Azure apt mirrors
 
 The `remove-azure-apt-mirrors` action drops the `azure.archive.ubuntu.com` entries
