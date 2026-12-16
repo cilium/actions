@@ -9,6 +9,10 @@ inputs:
     description: The commit status state (pending, success, failure, error).
     required: false
     default: pending
+  context:
+    description: The commit status context (defaults to the workflow name).
+    required: false
+    default: ""
 
 runs:
   using: composite
@@ -21,7 +25,7 @@ runs:
         n=1
         until gh api -X POST "/repos/${{ github.repository }}/statuses/${{ inputs.sha }}" \
           -f state="${{ inputs.status }}" \
-          -f context="${{ github.workflow }}" \
+          -f context="${{ inputs.context || github.workflow }}" \
           -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; do
           if [ "$n" -ge 3 ]; then
             exit 1
